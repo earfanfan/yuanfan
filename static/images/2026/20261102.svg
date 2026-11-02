@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1688" viewBox="0 0 1240 1688" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif'>
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#54606B"/></marker><marker id="ahr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#C0504D"/></marker></defs>
+<rect x="0" y="0" width="1240" height="1688" fill="#FFFFFF"/>
+<text x="60" y="52" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="24" font-weight="700" fill="#1F2933">理赔图像分类 · 正式运行流程</text>
+<text x="60" y="80" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14" fill="#6B7785">对应文档 4.5 构造拒识样本 / 4.6 选择阈值 / 4.7 时间外验证及兜底规则；蓝色=模型，橙色=规则，绿色=输出，红色=兜底通道</text>
+<rect x="150" y="108" width="600" height="108" rx="8" ry="8" fill="#F4F5F7" stroke="#9AA5B1" stroke-width="1.6"/>
+<text x="172" y="139" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="17" font-weight="700" fill="#1F2933">输入：理赔材料图片</text>
+<text x="172" y="166" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">客户上传 → PDF 逐页转图（1 份材料 = N 张图，按图分类）</text>
+<text x="172" y="192" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">分类结果按件聚合后才是业务上的材料类别</text>
+<line x1="450" y1="216" x2="450" y2="265" stroke="#54606B" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="150" y="274" width="600" height="160" rx="8" ry="8" fill="#E8F1FB" stroke="#2F6FB0" stroke-width="1.6"/>
+<text x="172" y="305" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="17" font-weight="700" fill="#1F2933">① 特征提取（每张图一次，全流程复用）</text>
+<text x="172" y="332" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">OCR 文本：PaddleOCR tiny / onnxruntime / 纯 CPU，可加 0·90·180·270 旋转</text>
+<text x="172" y="358" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">图像特征：形状边缘、颜色、纹理 + ResNet18 抽取的深度特征</text>
+<text x="172" y="384" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">二维码 / 条形码检测（为保速度只用简单参数，检出率约 40%）</text>
+<text x="172" y="410" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">效率约束：整条链路目标 ≥ 200 张/分钟</text>
+<line x1="450" y1="434" x2="450" y2="483" stroke="#54606B" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="462" y="468" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="13" fill="#54606B">第一顺序</text>
+<rect x="150" y="492" width="600" height="108" rx="8" ry="8" fill="#E8F1FB" stroke="#2F6FB0" stroke-width="1.6"/>
+<text x="172" y="523" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="17" font-weight="700" fill="#1F2933">② L1 分类器（8 类）</text>
+<text x="172" y="550" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">发票 / 病历 / 身份证 / 银行卡 / 理赔申请 / 授权书 / 其他单据 / 拒识</text>
+<text x="172" y="576" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">全局阈值：未启用（真类一旦被拒，后面捞不回来）</text>
+<line x1="450" y1="600" x2="450" y2="643" stroke="#54606B" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="150" y="652" width="600" height="82" rx="8" ry="8" fill="#FFFFFF" stroke="#5B6B7B" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="172" y="683" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="17" font-weight="700" fill="#1F2933">③ L1 是否判为“拒识”？</text>
+<text x="172" y="710" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">拒识类由后 12 类 + 真“其它”构造，占比过半</text>
+<line x1="756" y1="698" x2="821" y2="698" stroke="#C0504D" stroke-width="1.6" marker-end="url(#ahr)"/>
+<text x="790" y="689" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="13" fill="#C0504D" text-anchor="middle">是</text>
+<line x1="450" y1="734" x2="450" y2="781" stroke="#54606B" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="462" y="767" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="13" fill="#54606B">否</text>
+<rect x="150" y="790" width="600" height="108" rx="8" ry="8" fill="#E8F1FB" stroke="#2F6FB0" stroke-width="1.6"/>
+<text x="172" y="821" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="17" font-weight="700" fill="#1F2933">④ 第二阶段：四个子分类器</text>
+<text x="172" y="848" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">发票 6 子类 / 病历 4 子类 / 身份证 3 子类 / 其他单据 6 子类</text>
+<text x="172" y="874" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">银行卡、理赔申请、授权书：L1 即定类，不进第二阶段</text>
+<line x1="450" y1="898" x2="450" y2="941" stroke="#54606B" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="150" y="950" width="600" height="108" rx="8" ry="8" fill="#FFFFFF" stroke="#5B6B7B" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="172" y="981" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="17" font-weight="700" fill="#1F2933">⑤ 子类阈值判定</text>
+<text x="172" y="1008" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">每 0.02 一档扫描阈值，按倾向（精确率 / 召回率）选定子类阈值或不设阈值</text>
+<text x="172" y="1034" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">低于设定阈值 → 归入拒识类；未设阈值的子类按最大概率定类</text>
+<line x1="756" y1="996" x2="821" y2="996" stroke="#C0504D" stroke-width="1.6" marker-end="url(#ahr)"/>
+<text x="790" y="987" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="13" fill="#C0504D" text-anchor="middle">低于</text>
+<line x1="450" y1="1058" x2="450" y2="1105" stroke="#54606B" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="462" y="1091" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="13" fill="#54606B">第二顺序</text>
+<rect x="150" y="1114" width="600" height="134" rx="8" ry="8" fill="#FFF4E3" stroke="#D08A2C" stroke-width="1.6"/>
+<text x="172" y="1145" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="17" font-weight="700" fill="#1F2933">⑥ OCR 规则识别（后 12 类：样本少、特征简单）</text>
+<text x="172" y="1172" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">出生证明 / 死亡证明 / 手术记录 / 结婚证 / 伤残鉴定 / 护照</text>
+<text x="172" y="1198" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">户口本 / 心电图 / 事故证明 / 工伤证明 / 受益人身份确认表 …</text>
+<text x="172" y="1224" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">命中即定类；顺序敏感（出生证明先于护照、手术记录先于心电图）</text>
+<line x1="450" y1="1248" x2="450" y2="1295" stroke="#54606B" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="150" y="1304" width="600" height="134" rx="8" ry="8" fill="#FFF4E3" stroke="#D08A2C" stroke-width="1.6"/>
+<text x="172" y="1335" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="17" font-weight="700" fill="#1F2933">⑦ 兜底规则（时间外验证中反复打磨）</text>
+<text x="172" y="1362" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">用更严格的关键词把被误判的前 22 类捞回来（每组业务特征全命中）</text>
+<text x="172" y="1388" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">特殊证件命中（社保卡 / 离婚证 / 安葬证 …）→ 其它</text>
+<text x="172" y="1414" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">模型判为理赔申请时二次复核：命中授权书长条款 → 改判授权书</text>
+<line x1="450" y1="1438" x2="450" y2="1485" stroke="#54606B" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="150" y="1494" width="600" height="108" rx="8" ry="8" fill="#E9F7EF" stroke="#2E8B57" stroke-width="1.6"/>
+<text x="172" y="1525" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="17" font-weight="700" fill="#1F2933">⑧ 输出：类别 + 后续动作</text>
+<text x="172" y="1552" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">发票 → 调官方接口核验；医院票据 → 病历识别</text>
+<text x="172" y="1578" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#3B4753">模型与规则都没有结果 → 其它</text>
+<rect x="830" y="658" width="350" height="944" rx="10" ry="10" fill="#FDECEC" stroke="#C0504D" stroke-width="1.8"/>
+<text x="854" y="698" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="19" font-weight="700" fill="#9B2C2C">其它（无法归类）</text>
+<text x="854" y="738" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#5B3A3A" font-weight="400">· L1 判为拒识</text>
+<text x="854" y="764" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#5B3A3A" font-weight="400">· 子类低于设定阈值</text>
+<text x="854" y="790" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#5B3A3A" font-weight="400">· 规则全部未命中</text>
+<text x="854" y="816" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#5B3A3A" font-weight="400"></text>
+<text x="854" y="842" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#7F1D1D" font-weight="700">回流去向（按业务定）：</text>
+<text x="854" y="868" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#5B3A3A" font-weight="400">→ 回落第三方接口</text>
+<text x="854" y="894" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#5B3A3A" font-weight="400">→ 或转人工复核</text>
+<text x="854" y="920" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#5B3A3A" font-weight="400"></text>
+<line x1="854" y1="1406" x2="1156" y2="1406" stroke="#E3B4B4" stroke-width="1.2"/>
+<text x="854" y="1442" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#7F1D1D" font-weight="700">其它不是“判失败”：</text>
+<text x="854" y="1468" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#5B3A3A" font-weight="400">它是把模型没把握的图挡在外面，</text>
+<text x="854" y="1494" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14.5" fill="#5B3A3A" font-weight="400">而不是硬猜一个类别。</text>
+<line x1="756" y1="1540" x2="821" y2="1540" stroke="#C0504D" stroke-width="1.6" marker-end="url(#ahr)"/>
+<text x="790" y="1531" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="13" fill="#C0504D" text-anchor="middle">无结果</text>
+<line x1="92" y1="274" x2="92" y2="840" stroke="#B0B8C1" stroke-width="2"/>
+<line x1="92" y1="274" x2="102" y2="274" stroke="#B0B8C1" stroke-width="2"/>
+<line x1="92" y1="840" x2="102" y2="840" stroke="#B0B8C1" stroke-width="2"/>
+<text transform="translate(82,557) rotate(-90)" text-anchor="middle" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14" fill="#7B8794" letter-spacing="2">第一顺序：模型分类</text>
+<line x1="92" y1="1114" x2="92" y2="1354" stroke="#B0B8C1" stroke-width="2"/>
+<line x1="92" y1="1114" x2="102" y2="1114" stroke="#B0B8C1" stroke-width="2"/>
+<line x1="92" y1="1354" x2="102" y2="1354" stroke="#B0B8C1" stroke-width="2"/>
+<text transform="translate(82,1234) rotate(-90)" text-anchor="middle" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="14" fill="#7B8794" letter-spacing="2">第二顺序：规则识别</text>
+<text x="60" y="1654" font-family='"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif' font-size="13.5" fill="#6B7785">阈值、关键词、拒识比例都是配置项，调整不需要重新训练模型；二维码若改成多尺度穷举，单张耗时从 0.3 秒升到 10 秒（每分钟 6 张），因此线上不启用。</text>
+</svg>
